@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VentureBid | Live Scoreboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"surface-container-high": "#5a0023", "on-secondary-container": "#b9b8ba", "tertiary-fixed": "#ffdadb", "on-primary-fixed-variant": "#47464a", "on-primary": "#303033", background: "#30000f", "on-tertiary-fixed-variant": "#91002c", tertiary: "#ffb2b8", "surface-container-highest": "#6e002d", secondary: "#c7c6c8", "surface-container": "#47001a", "on-surface-variant": "#dfbfc3", "on-tertiary-container": "#ffa0a8", "inverse-surface": "#ffd9df", "surface-bright": "#760030", "on-primary-fixed": "#1b1b1e", outline: "#a6898e", "on-error-container": "#ffdad6", surface: "#30000f", "primary-fixed": "#e4e1e5", primary: "#c8c6ca", "tertiary-fixed-dim": "#ffb2b8", error: "#ffb4ab", "surface-container-lowest": "#26000b", "secondary-fixed-dim": "#c7c6c8", "surface-tint": "#c8c6ca", "secondary-container": "#49494b", "on-tertiary-fixed": "#40000e", "outline-variant": "#584145", "on-secondary-fixed-variant": "#464748", "surface-variant": "#6e002d", "error-container": "#93000a", "on-surface": "#ffd9df", "on-background": "#ffd9df", "inverse-primary": "#5f5e61", "surface-container-low": "#3f0016", "on-secondary-fixed": "#1b1b1d", "on-secondary": "#303032", "surface-dim": "#30000f", "primary-container": "#4b4a4d", "secondary-fixed": "#e4e2e4", "on-primary-container": "#bcb9bd", "inverse-on-surface": "#660029", "tertiary-container": "#98002e", "on-error": "#690005", "on-tertiary": "#67001d", "primary-fixed-dim": "#c8c6ca"}, fontFamily: {headline: ["Manrope"], body: ["Inter"], label: ["Space Grotesk"], display: "Manrope"}, borderRadius: {DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem"}}}};</script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .silver-gradient {
+            background: linear-gradient(135deg, #ffffff 0%, #c4c7c5 100%);
+        }
+        .glass-overlay {
+            background: rgba(51, 53, 55, 0.4);
+            backdrop-filter: blur(20px);
+        }
+        .etched-inset {
+            box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary selection:text-on-primary">
+<!-- TopNavBar -->
+<header class="bg-[#121416] dark:bg-[#121416] flex justify-between items-center w-full px-8 h-20 max-w-full docked full-width top-0 z-50">
+<div class="text-2xl font-black tracking-tighter text-white uppercase font-headline">VentureBid</div>
+<nav class="hidden md:flex items-center gap-8 font-headline font-bold tracking-tight">
+<a class="text-white border-b-2 border-white pb-1" href="#">Scoreboard</a>
+<a class="text-[#c4c7c5] hover:text-white transition-colors" href="#">Auction</a>
+<a class="text-[#c4c7c5] hover:text-white transition-colors" href="#">Admin</a>
+<a class="text-[#c4c7c5] hover:text-white transition-colors" href="#">My Team</a>
+</nav>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 px-4 py-1.5 bg-[#1a1c1e] rounded-sm">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-white text-xs font-bold font-headline uppercase tracking-widest">Live Status: Active</span>
+</div>
+<div class="flex items-center gap-2 text-white font-label font-bold">
+<span class="material-symbols-outlined text-secondary">payments</span>
+<span>100 Coins</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-white hover:bg-[#282a2c] p-2 rounded-sm transition-all duration-300 scale-95 active:scale-90">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-white hover:bg-[#282a2c] p-2 rounded-sm transition-all duration-300 scale-95 active:scale-90">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<main class="min-h-screen pt-28 pb-32 px-8 max-w-[1600px] mx-auto">
+<div class="grid grid-cols-12 gap-8">
+<!-- Hero / Timer Section -->
+<div class="col-span-12 lg:col-span-8 space-y-8">
+<div class="bg-surface-container-low p-8 flex flex-col md:flex-row justify-between items-center gap-8">
+<div>
+<h1 class="font-headline text-5xl font-extrabold tracking-tighter text-white leading-none">THE ARENA</h1>
+<p class="text-secondary font-body mt-2 tracking-wide opacity-80 uppercase text-xs font-semibold">Current Round: Series A Funding</p>
+</div>
+<div class="flex flex-col items-center md:items-end">
+<span class="font-label text-xs text-secondary tracking-[0.3em] uppercase mb-1">Time Remaining</span>
+<div class="font-label text-6xl font-bold text-white tracking-tighter leading-none flex items-baseline gap-1">
+<span>04</span><span class="text-outline-variant">:</span><span>22</span>
+</div>
+</div>
+</div>
+<!-- Scoreboard Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+<!-- Team Card (Rank 1) -->
+<div class="group relative bg-surface-bright p-1 transition-all duration-500 hover:scale-[1.02]">
+<div class="bg-surface-container-high p-6 h-full flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-label text-[10px] text-primary tracking-widest uppercase opacity-60">Rank 01</span>
+<h3 class="font-headline text-2xl font-bold text-white mt-1">Team C</h3>
+</div>
+<div class="w-8 h-8 silver-gradient flex items-center justify-center rounded-sm">
+<span class="material-symbols-outlined text-on-primary text-sm" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+</div>
+<div class="mt-12">
+<span class="font-label text-[10px] text-secondary tracking-widest uppercase block mb-1">Balance</span>
+<div class="font-label text-5xl font-bold text-white tracking-tighter italic">245</div>
+</div>
+</div>
+<div class="absolute inset-0 border border-primary/20 pointer-events-none group-hover:border-primary/40 transition-colors"></div>
+</div>
+<!-- Team Card (Rank 2) -->
+<div class="group bg-surface-container-low p-6 h-full flex flex-col justify-between transition-all duration-500 hover:bg-surface-container-high">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-label text-[10px] text-secondary tracking-widest uppercase">Rank 02</span>
+<h3 class="font-headline text-2xl font-bold text-white mt-1">Team A</h3>
+</div>
+</div>
+<div class="mt-12">
+<span class="font-label text-[10px] text-secondary tracking-widest uppercase block mb-1">Balance</span>
+<div class="font-label text-5xl font-bold text-white tracking-tighter">180</div>
+</div>
+</div>
+<!-- Team Card (Rank 3) -->
+<div class="group bg-surface-container-low p-6 h-full flex flex-col justify-between transition-all duration-500 hover:bg-surface-container-high">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-label text-[10px] text-secondary tracking-widest uppercase">Rank 03</span>
+<h3 class="font-headline text-2xl font-bold text-white mt-1">Team F</h3>
+</div>
+</div>
+<div class="mt-12">
+<span class="font-label text-[10px] text-secondary tracking-widest uppercase block mb-1">Balance</span>
+<div class="font-label text-5xl font-bold text-white tracking-tighter">140</div>
+</div>
+</div>
+<!-- Team Card (Rank 4) -->
+<div class="group bg-surface-container-low p-6 h-full flex flex-col justify-between transition-all duration-500 hover:bg-surface-container-high">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-label text-[10px] text-secondary tracking-widest uppercase">Rank 04</span>
+<h3 class="font-headline text-2xl font-bold text-white mt-1">Team E</h3>
+</div>
+</div>
+<div class="mt-12">
+<span class="font-label text-[10px] text-secondary tracking-widest uppercase block mb-1">Balance</span>
+<div class="font-label text-5xl font-bold text-white tracking-tighter">115</div>
+</div>
+</div>
+<!-- Team Card (Rank 5) -->
+<div class="group bg-surface-container-low p-6 h-full flex flex-col justify-between transition-all duration-500 hover:bg-surface-container-high">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-label text-[10px] text-secondary tracking-widest uppercase">Rank 05</span>
+<h3 class="font-headline text-2xl font-bold text-white mt-1">Team B</h3>
+</div>
+</div>
+<div class="mt-12">
+<span class="font-label text-[10px] text-secondary tracking-widest uppercase block mb-1">Balance</span>
+<div class="font-label text-5xl font-bold text-white tracking-tighter">100</div>
+</div>
+</div>
+<!-- Team Card (Rank 6) -->
+<div class="group bg-surface-container-low p-6 h-full flex flex-col justify-between transition-all duration-500 hover:bg-surface-container-high">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-label text-[10px] text-secondary tracking-widest uppercase">Rank 06</span>
+<h3 class="font-headline text-2xl font-bold text-white mt-1">Team D</h3>
+</div>
+</div>
+<div class="mt-12">
+<span class="font-label text-[10px] text-secondary tracking-widest uppercase block mb-1">Balance</span>
+<div class="font-label text-5xl font-bold text-white tracking-tighter">85</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Feed Sidebar -->
+<aside class="col-span-12 lg:col-span-4 space-y-6">
+<div class="bg-surface-container-low p-6 h-full">
+<div class="flex items-center justify-between mb-8">
+<h2 class="font-headline text-xl font-bold text-white uppercase tracking-tight flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">history</span>
+                            Recent Winners
+                        </h2>
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+</div>
+<div class="space-y-4">
+<!-- Feed Item 1 -->
+<div class="p-4 bg-surface-container-high border-l-2 border-primary">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label text-[10px] font-bold text-primary tracking-widest uppercase">Confirmed</span>
+<span class="font-label text-[10px] text-outline uppercase tracking-widest">2m ago</span>
+</div>
+<p class="font-body text-sm text-on-surface leading-snug">
+<span class="text-white font-bold">Team C</span> acquired <span class="text-secondary italic">AI Tool: ChatGPT</span>
+</p>
+<div class="mt-3 font-label text-lg font-bold text-white tracking-tighter flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">toll</span>
+                                20 COINS
+                            </div>
+</div>
+<!-- Feed Item 2 -->
+<div class="p-4 bg-surface-container-high border-l-2 border-outline-variant">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label text-[10px] font-bold text-secondary tracking-widest uppercase">Confirmed</span>
+<span class="font-label text-[10px] text-outline uppercase tracking-widest">5m ago</span>
+</div>
+<p class="font-body text-sm text-on-surface leading-snug">
+<span class="text-white font-bold">Team A</span> secured <span class="text-secondary italic">Cloud Compute Pack</span>
+</p>
+<div class="mt-3 font-label text-lg font-bold text-white tracking-tighter flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">toll</span>
+                                45 COINS
+                            </div>
+</div>
+<!-- Feed Item 3 -->
+<div class="p-4 bg-surface-container-high border-l-2 border-outline-variant">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label text-[10px] font-bold text-secondary tracking-widest uppercase">Confirmed</span>
+<span class="font-label text-[10px] text-outline uppercase tracking-widest">11m ago</span>
+</div>
+<p class="font-body text-sm text-on-surface leading-snug">
+<span class="text-white font-bold">Team F</span> outbid for <span class="text-secondary italic">SaaS Starter Kit</span>
+</p>
+<div class="mt-3 font-label text-lg font-bold text-white tracking-tighter flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">toll</span>
+                                15 COINS
+                            </div>
+</div>
+<!-- Feed Item 4 -->
+<div class="p-4 bg-surface-container-high border-l-2 border-outline-variant">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label text-[10px] font-bold text-secondary tracking-widest uppercase">Confirmed</span>
+<span class="font-label text-[10px] text-outline uppercase tracking-widest">14m ago</span>
+</div>
+<p class="font-body text-sm text-on-surface leading-snug">
+<span class="text-white font-bold">Team E</span> won <span class="text-secondary italic">UX Pro License</span>
+</p>
+<div class="mt-3 font-label text-lg font-bold text-white tracking-tighter flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">toll</span>
+                                30 COINS
+                            </div>
+</div>
+</div>
+<button class="w-full mt-8 py-3 silver-gradient text-on-primary font-headline font-extrabold uppercase tracking-tighter text-sm flex items-center justify-center gap-2 scale-95 active:scale-90 transition-transform">
+<span>View Full Transaction Log</span>
+<span class="material-symbols-outlined">trending_flat</span>
+</button>
+</div>
+</aside>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-center items-center gap-12 pb-safe bg-[#0c0e10] dark:bg-[#0c0e10] h-16 z-50 shadow-[0_-4px_24px_rgba(196,199,197,0.05)] font-label uppercase tracking-widest text-[10px]">
+<a class="flex flex-col items-center justify-center text-white bg-[#282a2c] rounded-sm px-6 py-1 cubic-bezier(0.2,0,0,1) transform duration-500" href="#">
+<span class="material-symbols-outlined mb-0.5">timer</span>
+<span>Round 1</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#474747] px-6 py-1 hover:text-[#c4c7c5] transition-all cubic-bezier(0.2,0,0,1) transform duration-500" href="#">
+<span class="material-symbols-outlined mb-0.5">architecture</span>
+<span>Build Round</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#474747] px-6 py-1 hover:text-[#c4c7c5] transition-all cubic-bezier(0.2,0,0,1) transform duration-500" href="#">
+<span class="material-symbols-outlined mb-0.5">campaign</span>
+<span>Pitch Round</span>
+</a>
+</nav>
+<!-- Background Decorative Elements -->
+<div class="fixed top-0 left-0 w-full h-full pointer-events-none -z-10 opacity-20">
+<div class="absolute top-1/4 left-10 w-96 h-96 bg-primary blur-[160px] rounded-full"></div>
+<div class="absolute bottom-1/4 right-10 w-64 h-64 bg-secondary blur-[120px] rounded-full"></div>
+</div>
+</body></html>

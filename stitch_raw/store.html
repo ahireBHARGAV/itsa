@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VentureBid Store | The Sterling Ledger</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#FFFFFF",
+                        "on-primary": "#000000",
+                        "background": "#0A0A0A",
+                        "on-background": "#FFFFFF",
+                        "surface": "#141414",
+                        "surface-container": "#1E1E1E",
+                        "surface-container-high": "#282828",
+                        "outline": "#404040",
+                        "secondary": "#A3A3A3",
+                        "silver": {
+                            "DEFAULT": "#C0C0C0",
+                            "50": "#F5F5F5",
+                            "100": "#E5E5E5",
+                            "200": "#D4D4D4",
+                            "300": "#A3A3A3",
+                            "400": "#737373",
+                            "500": "#525252",
+                            "600": "#404040",
+                            "700": "#262626",
+                            "800": "#171717",
+                            "900": "#0A0A0A"
+                        }
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope", "sans-serif"],
+                        "body": ["Manrope", "sans-serif"],
+                        "label": ["Space Grotesk", "monospace"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "8px",
+                        "lg": "8px",
+                        "xl": "12px",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .silver-metallic {
+            background: linear-gradient(135deg, #FFFFFF 0%, #D4D4D4 45%, #A3A3A3 100%);
+        }
+        .dark-metallic {
+            background: linear-gradient(135deg, #282828 0%, #141414 100%);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .silver-border {
+            border-image: linear-gradient(to bottom, #FFFFFF, #404040) 1;
+        }
+        .metallic-glow:hover {
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.15);
+            border-color: #FFFFFF;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0A0A0A; }
+        ::-webkit-scrollbar-thumb { background: #262626; border-radius: 3px; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary selection:text-on-primary antialiased">
+<!-- TopNavBar Implementation -->
+<nav class="fixed top-0 left-0 right-0 h-20 bg-background/80 backdrop-blur-md border-b border-white/10 z-50 flex items-center justify-between px-8">
+<div class="flex items-center gap-12">
+<div class="text-xl font-extrabold tracking-tighter uppercase text-white">VentureBid <span class="font-light opacity-50">Store</span></div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-secondary hover:text-white transition-colors text-sm font-medium uppercase tracking-widest" href="#">Marketplace</a>
+<a class="text-white relative py-1 text-sm font-medium uppercase tracking-widest after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-white" href="#">My Assets</a>
+<a class="text-secondary hover:text-white transition-colors text-sm font-medium uppercase tracking-widest" href="#">Treasury</a>
+<a class="text-secondary hover:text-white transition-colors text-sm font-medium uppercase tracking-widest" href="#">Support</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 text-secondary">
+<button class="hover:text-white transition-colors"><span class="material-symbols-outlined">notifications</span></button>
+<button class="hover:text-white transition-colors"><span class="material-symbols-outlined">account_balance_wallet</span></button>
+</div>
+<div class="h-8 w-px bg-white/10"></div>
+<button class="silver-metallic text-on-primary px-6 py-2 text-xs font-black uppercase tracking-[0.15em] hover:brightness-110 transition-all rounded-sm">Recharge Coins</button>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-[10px] text-secondary font-label uppercase tracking-widest leading-none">Prestige Alpha</p>
+<p class="text-sm font-bold text-white">12,450 VC</p>
+</div>
+<img alt="User profile" class="w-10 h-10 rounded-full border border-white/20 grayscale hover:grayscale-0 transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIxMyIHIB4KF5NRS8Q7IWCZ0zYK7JtA467hQndj4EXG5Z-CbBvlJqxZptUkhpYiaV9DJQtlRL8r5y6bTDaN4ELqTWdvmwV_8fM7-4j_LTSMaq5S2DgrzZDqJKDAMgPVzO5bUETHlWzuBuE_OkdIbzQXeCaeS4a8NCGg2Qkh52ve2fgWRKDfI3LBPX6HbLk39IGocBonfIgjpjYCQu2KSyRQdEVmi_JrQeNTZf4TiX5zR5shJb8M_yE-JP7GqopjjjsAIr1Mo92AHOi"/>
+</div>
+</div>
+</nav>
+<!-- SideNavBar Implementation -->
+<aside class="fixed left-0 top-20 bottom-0 w-64 bg-surface border-r border-white/5 z-40 flex flex-col py-8">
+<div class="px-8 mb-10">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 dark-metallic border border-white/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-xl">diamond</span>
+</div>
+<div>
+<h2 class="text-xs font-black text-white uppercase tracking-widest">Vault Tier</h2>
+<p class="text-[10px] font-label text-secondary uppercase">Level 4.0 Secure</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1 px-4">
+<a class="flex items-center gap-4 px-4 py-3 text-secondary hover:text-white hover:bg-white/5 transition-all group" href="#">
+<span class="material-symbols-outlined text-xl group-hover:scale-110 transition-transform">dashboard</span>
+<span class="text-xs font-bold uppercase tracking-widest">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 bg-white/10 text-white border-r-2 border-white" href="#">
+<span class="material-symbols-outlined text-xl">shopping_cart</span>
+<span class="text-xs font-bold uppercase tracking-widest">Tool Shop</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-secondary hover:text-white hover:bg-white/5 transition-all group" href="#">
+<span class="material-symbols-outlined text-xl group-hover:scale-110 transition-transform">history_edu</span>
+<span class="text-xs font-bold uppercase tracking-widest">Coin History</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-secondary hover:text-white hover:bg-white/5 transition-all group" href="#">
+<span class="material-symbols-outlined text-xl group-hover:scale-110 transition-transform">inventory_2</span>
+<span class="text-xs font-bold uppercase tracking-widest">Team Assets</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-secondary hover:text-white hover:bg-white/5 transition-all group" href="#">
+<span class="material-symbols-outlined text-xl group-hover:scale-110 transition-transform">settings</span>
+<span class="text-xs font-bold uppercase tracking-widest">Settings</span>
+</a>
+</nav>
+<div class="mt-auto px-6 space-y-4">
+<button class="w-full py-4 text-[10px] font-black uppercase tracking-[0.2em] border border-white/20 hover:bg-white hover:text-black transition-all">Spend Coins</button>
+<div class="pt-6 border-t border-white/5 space-y-2">
+<a class="flex items-center gap-3 text-[10px] text-secondary hover:text-white uppercase tracking-widest transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">description</span>
+                    Documentation
+                </a>
+<a class="flex items-center gap-3 text-[10px] text-secondary hover:text-white uppercase tracking-widest transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">logout</span>
+                    Term. Session
+                </a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-20 min-h-screen">
+<div class="max-w-[1600px] mx-auto px-12 py-12">
+<!-- Header -->
+<header class="mb-12 flex justify-between items-end">
+<div class="space-y-4">
+<div class="flex items-center gap-2 text-white/40 mb-[-8px]">
+<div class="h-px w-12 bg-white/40"></div>
+<span class="text-[10px] font-label uppercase tracking-[0.3em]">Sterling Infrastructure</span>
+</div>
+<h1 class="text-6xl font-extrabold tracking-tighter text-white uppercase italic">Tool Shop</h1>
+<p class="text-secondary max-w-md text-sm leading-relaxed font-medium">Equip your team with state-of-the-art AI infrastructure. All assets are permanent to the prestige alpha vault.</p>
+</div>
+<div class="text-right p-6 bg-surface-container/50 border border-white/5 rounded-sm">
+<p class="font-label text-[10px] uppercase tracking-[0.3em] text-secondary mb-2">Available Balance</p>
+<div class="flex items-center justify-end gap-3 text-white">
+<span class="font-label text-5xl font-bold tracking-tighter">12,450</span>
+<span class="material-symbols-outlined text-4xl opacity-50" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+</div>
+</div>
+</header>
+<div class="grid grid-cols-12 gap-8">
+<!-- Tool Grid -->
+<div class="col-span-12 lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- GitHub Copilot -->
+<div class="bg-surface-container p-8 border border-white/5 flex flex-col justify-between metallic-glow transition-all duration-500 group min-h-[340px] rounded-sm">
+<div>
+<div class="flex justify-between items-start mb-8">
+<div class="w-14 h-14 dark-metallic border border-white/10 flex items-center justify-center group-hover:border-white/40 transition-colors">
+<span class="material-symbols-outlined text-3xl text-white">code</span>
+</div>
+<span class="text-[9px] font-label font-bold text-white bg-white/10 border border-white/20 px-3 py-1 uppercase tracking-[0.2em]">Active License</span>
+</div>
+<h3 class="text-2xl font-bold text-white mb-3 tracking-tight group-hover:translate-x-1 transition-transform">GitHub Copilot</h3>
+<p class="text-secondary text-sm leading-relaxed font-medium">Enterprise-grade AI pair programmer designed for rapid scaling and clean architecture deployment.</p>
+</div>
+<div class="flex items-end justify-between pt-8 mt-auto border-t border-white/5">
+<div>
+<p class="font-label text-[10px] text-secondary tracking-widest uppercase mb-1">Acquisition Cost</p>
+<p class="text-2xl font-bold text-white tracking-tighter">2,500 <span class="text-xs font-label opacity-50">VC</span></p>
+</div>
+<button class="bg-white text-black px-10 py-3 font-black text-[10px] uppercase tracking-[0.2em] hover:scale-105 transition-all">Purchase</button>
+</div>
+</div>
+<!-- Claude 3.5 Sonnet -->
+<div class="bg-surface-container p-8 border border-white/5 flex flex-col justify-between metallic-glow transition-all duration-500 group min-h-[340px] rounded-sm">
+<div>
+<div class="flex justify-between items-start mb-8">
+<div class="w-14 h-14 dark-metallic border border-white/10 flex items-center justify-center group-hover:border-white/40 transition-colors">
+<span class="material-symbols-outlined text-3xl text-white">psychology</span>
+</div>
+<span class="text-[9px] font-label font-bold text-secondary border border-white/5 px-3 py-1 uppercase tracking-[0.2em]">Model Access</span>
+</div>
+<h3 class="text-2xl font-bold text-white mb-3 tracking-tight group-hover:translate-x-1 transition-transform">Claude 3.5 Sonnet</h3>
+<p class="text-secondary text-sm leading-relaxed font-medium">The pinnacle of logical reasoning and creative coding, providing high-fidelity responses for complex bids.</p>
+</div>
+<div class="flex items-end justify-between pt-8 mt-auto border-t border-white/5">
+<div>
+<p class="font-label text-[10px] text-secondary tracking-widest uppercase mb-1">Acquisition Cost</p>
+<p class="text-2xl font-bold text-white tracking-tighter">4,200 <span class="text-xs font-label opacity-50">VC</span></p>
+</div>
+<button class="border border-white/20 text-white px-10 py-3 font-black text-[10px] uppercase tracking-[0.2em] hover:bg-white hover:text-black transition-all">Purchase</button>
+</div>
+</div>
+<!-- Replit AI -->
+<div class="bg-surface-container p-8 border border-white/5 flex flex-col justify-between metallic-glow transition-all duration-500 group min-h-[340px] rounded-sm">
+<div>
+<div class="flex justify-between items-start mb-8">
+<div class="w-14 h-14 dark-metallic border border-white/10 flex items-center justify-center group-hover:border-white/40 transition-colors">
+<span class="material-symbols-outlined text-3xl text-white">terminal</span>
+</div>
+<span class="text-[9px] font-label font-bold text-secondary border border-white/5 px-3 py-1 uppercase tracking-[0.2em]">Sandbox API</span>
+</div>
+<h3 class="text-2xl font-bold text-white mb-3 tracking-tight group-hover:translate-x-1 transition-transform">Replit AI</h3>
+<p class="text-secondary text-sm leading-relaxed font-medium">Cloud-native collaborative environment with integrated agentic workflows for team development.</p>
+</div>
+<div class="flex items-end justify-between pt-8 mt-auto border-t border-white/5">
+<div>
+<p class="font-label text-[10px] text-secondary tracking-widest uppercase mb-1">Acquisition Cost</p>
+<p class="text-2xl font-bold text-white tracking-tighter">1,800 <span class="text-xs font-label opacity-50">VC</span></p>
+</div>
+<button class="border border-white/20 text-white px-10 py-3 font-black text-[10px] uppercase tracking-[0.2em] hover:bg-white hover:text-black transition-all">Purchase</button>
+</div>
+</div>
+<!-- Midjourney Pro -->
+<div class="bg-surface-container p-8 border border-white/5 flex flex-col justify-between metallic-glow transition-all duration-500 group min-h-[340px] rounded-sm">
+<div>
+<div class="flex justify-between items-start mb-8">
+<div class="w-14 h-14 dark-metallic border border-white/10 flex items-center justify-center group-hover:border-white/40 transition-colors">
+<span class="material-symbols-outlined text-3xl text-white">palette</span>
+</div>
+<span class="text-[9px] font-label font-bold text-secondary border border-white/5 px-3 py-1 uppercase tracking-[0.2em]">Asset Gen</span>
+</div>
+<h3 class="text-2xl font-bold text-white mb-3 tracking-tight group-hover:translate-x-1 transition-transform">Midjourney Pro</h3>
+<p class="text-secondary text-sm leading-relaxed font-medium">High-resolution visual generation for premium pitch decks and marketing assets.</p>
+</div>
+<div class="flex items-end justify-between pt-8 mt-auto border-t border-white/5">
+<div>
+<p class="font-label text-[10px] text-secondary tracking-widest uppercase mb-1">Acquisition Cost</p>
+<p class="text-2xl font-bold text-white tracking-tighter">3,000 <span class="text-xs font-label opacity-50">VC</span></p>
+</div>
+<button class="border border-white/20 text-white px-10 py-3 font-black text-[10px] uppercase tracking-[0.2em] hover:bg-white hover:text-black transition-all">Purchase</button>
+</div>
+</div>
+</div>
+<!-- Recent Purchases Sidebar -->
+<div class="col-span-12 lg:col-span-4">
+<div class="bg-surface-container-high/30 border border-white/5 p-8 sticky top-32 rounded-sm">
+<div class="flex items-center justify-between mb-10 pb-4 border-b border-white/10">
+<h2 class="text-xs font-black text-white uppercase tracking-[0.3em]">Recent Transactions</h2>
+<span class="material-symbols-outlined text-secondary text-sm">history</span>
+</div>
+<div class="space-y-8">
+<!-- Entry 1 -->
+<div class="group cursor-default">
+<div class="flex justify-between items-center mb-1">
+<p class="text-white font-bold text-sm tracking-tight group-hover:text-silver-100 transition-colors">Vercel Pro Node</p>
+<p class="font-label text-[10px] text-secondary">500 VC</p>
+</div>
+<div class="flex items-center gap-2 text-[10px] text-white/40 uppercase tracking-widest mb-3">
+<span class="material-symbols-outlined text-[12px]">person</span>
+                        Sarah (DevOps)
+                    </div>
+<div class="h-[1px] w-full bg-white/5 group-hover:bg-white/20 transition-all"></div>
+</div>
+<!-- Entry 2 -->
+<div class="group cursor-default">
+<div class="flex justify-between items-center mb-1">
+<p class="text-white font-bold text-sm tracking-tight group-hover:text-silver-100 transition-colors">Elastic Search API</p>
+<p class="font-label text-[10px] text-secondary">1,200 VC</p>
+</div>
+<div class="flex items-center gap-2 text-[10px] text-white/40 uppercase tracking-widest mb-3">
+<span class="material-symbols-outlined text-[12px]">person</span>
+                        Mike (Data)
+                    </div>
+<div class="h-[1px] w-full bg-white/5 group-hover:bg-white/20 transition-all"></div>
+</div>
+<!-- Entry 3 -->
+<div class="group cursor-default">
+<div class="flex justify-between items-center mb-1">
+<p class="text-white font-bold text-sm tracking-tight group-hover:text-silver-100 transition-colors">OpenAI API Tier 4</p>
+<p class="font-label text-[10px] text-secondary">8,500 VC</p>
+</div>
+<div class="flex items-center gap-2 text-[10px] text-white/40 uppercase tracking-widest mb-3">
+<span class="material-symbols-outlined text-[12px]">shield</span>
+                        Lead Admin
+                    </div>
+<div class="h-[1px] w-full bg-white/5 group-hover:bg-white/20 transition-all"></div>
+</div>
+<!-- Entry 4 -->
+<div class="group cursor-default">
+<div class="flex justify-between items-center mb-1">
+<p class="text-white font-bold text-sm tracking-tight group-hover:text-silver-100 transition-colors">Figma Organization</p>
+<p class="font-label text-[10px] text-secondary">2,100 VC</p>
+</div>
+<div class="flex items-center gap-2 text-[10px] text-white/40 uppercase tracking-widest mb-3">
+<span class="material-symbols-outlined text-[12px]">palette</span>
+                        Elena (Design)
+                    </div>
+<div class="h-[1px] w-full bg-white/5 group-hover:bg-white/20 transition-all"></div>
+</div>
+</div>
+<div class="mt-16 p-8 bg-black/40 border border-white/5 rounded-sm">
+<div class="flex justify-between items-end mb-4">
+<div>
+<h4 class="font-label text-[10px] text-secondary uppercase tracking-[0.2em] mb-1">System Efficiency</h4>
+<span class="text-4xl font-black text-white italic">84%</span>
+</div>
+<span class="text-[9px] text-secondary font-bold tracking-widest pb-1">+12.4% SECURE</span>
+</div>
+<div class="h-[2px] w-full bg-white/5 relative overflow-hidden">
+<div class="absolute inset-0 bg-white shadow-[0_0_10px_white] w-[84%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Promotion Banner -->
+<section class="mt-20 border border-white/10 relative group overflow-hidden rounded-sm">
+<div class="absolute inset-0 dark-metallic opacity-90"></div>
+<div class="relative z-10 p-16 flex flex-col md:flex-row items-center justify-between gap-12">
+<div class="max-w-2xl">
+<div class="flex items-center gap-3 text-white mb-4">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="text-xs font-black uppercase tracking-[0.4em] opacity-60">Elite Protocol Elevation</span>
+</div>
+<h2 class="text-4xl font-extrabold text-white mb-6 tracking-tighter uppercase italic">Prestige Upgrade Available</h2>
+<p class="text-secondary text-lg leading-relaxed mb-10">Unlock the Enterprise Sandbox tier and gain access to custom fine-tuned models and 100k bonus VentureCoins. Limited to top 1% teams.</p>
+<button class="silver-metallic text-black px-12 py-5 font-black uppercase text-xs tracking-[0.3em] hover:scale-105 transition-all shadow-[0_20px_40px_-10px_rgba(255,255,255,0.1)]">Claim Vault Access</button>
+</div>
+<div class="w-full md:w-1/3 aspect-video relative group-hover:scale-105 transition-transform duration-700">
+<img alt="Abstract metallic structures" class="object-cover h-full w-full grayscale opacity-40 mix-blend-screen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWPyxGh0a6iLOvM8BGNzmEtQLzADGTXyP4uwY20W3HH6bXLqJ2rtfvJdUP5zLw-qGSFlgKH5-OSdR08eFcZii5k6ymHTxueC2cM1fMdlFkBKWtJAr6u5DsdxBfHmdSuiDSHsx7RcKHP3sqVOy89ZhB5Ohq2tB5NSTY0XetLM8upg4FgwmkJKm8uXG5UO-ir_g9MwP9CRlM0ulLNpQi3lsxsWRDYh0lYQngrgFJWsH_TqI4zobj13Jg-spIJ8hx9iXHTElCBp_JknXs"/>
+<div class="absolute inset-0 border border-white/20 m-4"></div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<footer class="ml-64 bg-black border-t border-white/5 py-16 px-12">
+<div class="max-w-[1600px] mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-12">
+<div class="space-y-4">
+<div class="text-xl font-black uppercase tracking-tighter text-white italic">VentureBid</div>
+<p class="text-white/20 text-[10px] tracking-[0.4em] font-label uppercase">Secure Ledger Environment v4.2.0-S</p>
+</div>
+<div class="flex flex-wrap gap-x-12 gap-y-4">
+<a class="text-[10px] text-white/40 hover:text-white transition-colors uppercase tracking-[0.2em] font-bold" href="#">Terms of Protocol</a>
+<a class="text-[10px] text-white/40 hover:text-white transition-colors uppercase tracking-[0.2em] font-bold" href="#">Audit Logs</a>
+<a class="text-[10px] text-white/40 hover:text-white transition-colors uppercase tracking-[0.2em] font-bold" href="#">System Status</a>
+<a class="text-[10px] text-white/40 hover:text-white transition-colors uppercase tracking-[0.2em] font-bold" href="#">Help Center</a>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-white/20 font-label tracking-[0.2em] uppercase">© 2024 VentureBid Corp.</p>
+<p class="text-[10px] text-white/10 mt-1 uppercase">Encrypted Terminal End-point</p>
+</div>
+</div>
+</footer>
+</body></html>
